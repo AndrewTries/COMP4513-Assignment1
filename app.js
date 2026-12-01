@@ -10,6 +10,7 @@ if (fs.existsSync('.env')) {
     process.loadEnvFile();
 }
 
+const cors = require('cors');
 const app = express();
 const supaUrl = process.env.SUPABASE_URL;
 const supaPubKey = process.env.SUPABASE_PUBLISHABLE_KEY;
@@ -27,6 +28,7 @@ require('./apis/paintings');
 require('./apis/counts');
 require('./apis/default');
 
+app.use(cors());
 app.listen(port, (err) => {
     if (err) {
         if (err.code === 'EADDRINUSE') {
