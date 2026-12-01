@@ -1,3 +1,4 @@
+const cors = require('cors');
 const express = require('express');
 const supa = require('@supabase/supabase-js');
 const process = require('node:process');
@@ -10,8 +11,8 @@ if (fs.existsSync('.env')) {
     process.loadEnvFile();
 }
 
-const cors = require('cors');
 const app = express();
+app.use(cors());
 const supaUrl = process.env.SUPABASE_URL;
 const supaPubKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 const port = process.env.PORT;
@@ -28,7 +29,6 @@ require('./apis/paintings');
 require('./apis/counts');
 require('./apis/default');
 
-app.use(cors());
 app.listen(port, (err) => {
     if (err) {
         if (err.code === 'EADDRINUSE') {
