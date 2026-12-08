@@ -22,7 +22,7 @@ app.get('/api/genres/:ref', async (req, res) => {
         .select(` 
             *, eras (*)
         `)
-        .eq('genreID', req.params.ref);
+        .eq('genreId', req.params.ref);
     if (error) {
         console.error('Error fetching data:', error);
         return res.status(500).json({ error: error.message });

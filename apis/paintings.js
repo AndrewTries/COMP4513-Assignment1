@@ -5,7 +5,7 @@ app.get('/api/paintings/single/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
         .select()
-        .eq('paintingID', req.params.ref);
+        .eq('paintingId', req.params.ref);
     if (error) {
         console.error('Error fetching data:', error);
         return res.status(500).json({ error: error.message });
@@ -70,7 +70,7 @@ app.get('/api/paintings/sort/:type/limit/:ref/skip/:ref2', async (req, res) => {
     if (data.length < 1) {
         const { data: dataCheck, error: errorCheck } = await supabase
             .from('paintings')
-            .select(`paintingID`)
+            .select(`paintingId`)
             .limit(1);
         if (errorCheck) return res.status(500).json({ error: errorCheck.message });
         if (dataCheck && dataCheck.length > 0) {
@@ -123,7 +123,7 @@ app.get('/api/paintings/galleries/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
         .select()
-        .eq('galleryID', req.params.ref)
+        .eq('galleryId', req.params.ref)
         .order('yearOfWork', { ascending: true });
     if (error) {
         console.error('Error fetching data:', error);
@@ -139,7 +139,7 @@ app.get('/api/paintings/artist/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
         .select()
-        .eq('artistID', req.params.ref)
+        .eq('artistId', req.params.ref)
         .order('yearOfWork', { ascending: true });
     if (error) {
         console.error('Error fetching data:', error);
@@ -154,7 +154,7 @@ app.get('/api/paintings/artist/:ref', async (req, res) => {
 app.get('/api/paintings/genre/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
-        .select(`paintingID , title, yearOfWork, paintinggenres ()`)
+        .select(`paintingId , title, yearOfWork, paintinggenres ()`)
         .eq('paintinggenres.genreId', req.params.ref)
         .order('yearOfWork', { ascending: true });
     if (error) {
@@ -170,12 +170,12 @@ app.get('/api/paintings/genre/:ref', async (req, res) => {
 app.get('/api/paintings/era/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
-        .select(`paintingID , title, yearOfWork, 
+        .select(`paintingId , title, yearOfWork, 
             paintinggenres (
             genres ()
             )
         )`)
-        .eq('paintinggenres.genres.eraID', req.params.ref)
+        .eq('paintinggenres.genres.eraId', req.params.ref)
         .order('yearOfWork', { ascending: true });
     if (error) {
         console.error('Error fetching data:', error);
