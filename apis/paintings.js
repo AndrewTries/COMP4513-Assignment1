@@ -29,8 +29,8 @@ app.get('/api/paintings/sort/:type/limit/:ref', async (req, res) => {
         .from('paintings')
         .select(`
             *,
-            artists(*),
-            galleries(*)                    
+            artists!paintings_artistId_fkey(*),
+            galleries!paintings_galleryId_fkey(*)                    
         `)
         .order(field, { ascending: true })
         .limit(limit);
@@ -58,8 +58,8 @@ app.get('/api/paintings/sort/:type/limit/:ref/skip/:ref2', async (req, res) => {
         .from('paintings')
         .select(`
             *,
-            artists(*),
-            galleries(*)                    
+            artists!paintings_artistId_fkey(*),
+            galleries!paintings_galleryId_fkey(*)                 
         `)
         .range(Number(req.params.ref2), Number(req.params.ref2) + Number(limit) - 1)
         .order(field, { ascending: true });
@@ -88,7 +88,11 @@ app.get('/api/paintings/sort/:type/limit/:ref/skip/:ref2', async (req, res) => {
 app.get('/api/paintings/search/:substring', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
-        .select()
+        .select(`
+            *,
+            artists!paintings_artistId_fkey(*),
+            galleries!paintings_galleryId_fkey(*)                 
+        `)
         .ilike('title', `%${req.params.substring}%`);
     if (error) {
         console.error('Error fetching data:', error);
@@ -105,7 +109,11 @@ app.get('/api/paintings/years/:start/:end', async (req, res) => {
     if (req.params.start > req.params.end) res.status(500).json({ error: 'Ending year earlier than starting year.' });
     const { data, error } = await supabase
         .from('paintings')
-        .select()
+        .select(`
+            *,
+            artists!paintings_artistId_fkey(*),
+            galleries!paintings_galleryId_fkey(*)                 
+        `)
         .gte('yearOfWork', req.params.start)
         .lte('yearOfWork', req.params.end)
         .order('yearOfWork', { ascending: true });
@@ -122,7 +130,11 @@ app.get('/api/paintings/years/:start/:end', async (req, res) => {
 app.get('/api/paintings/galleries/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
-        .select()
+        .select(`
+            *,
+            artists!paintings_artistId_fkey(*),
+            galleries!paintings_galleryId_fkey(*)                 
+        `)
         .eq('galleryId', req.params.ref)
         .order('yearOfWork', { ascending: true });
     if (error) {
@@ -138,7 +150,11 @@ app.get('/api/paintings/galleries/:ref', async (req, res) => {
 app.get('/api/paintings/artist/:ref', async (req, res) => {
     const { data, error } = await supabase
         .from('paintings')
-        .select()
+        .select(`
+            *,
+            artists!paintings_artistId_fkey(*),
+            galleries!paintings_galleryId_fkey(*)                 
+        `)
         .eq('artistId', req.params.ref)
         .order('yearOfWork', { ascending: true });
     if (error) {
@@ -185,3 +201,4 @@ app.get('/api/paintings/era/:ref', async (req, res) => {
     data.slice(0, 1).forEach((d) => console.log(d));
     return res.json(data);
 });
+
